@@ -1,6 +1,6 @@
-# Housing Price Prediction - Melbourne
+# Dự án Dự đoán Giá Nhà Melbourne
 
-Dự án Học máy dự đoán giá bán bất động sản tại Melbourne, Úc bằng các mô hình hồi quy. Dự án bao gồm xử lý dữ liệu, phân tích khám phá, xây dựng Pipeline tiền xử lý, huấn luyện mô hình, đánh giá kết quả, diễn giải mô hình và phân tích sai số.
+Dự án học máy sử dụng dữ liệu bất động sản Melbourne để phân tích, tiền xử lý dữ liệu và dự đoán giá bán nhà bằng các mô hình hồi quy.
 
 ## Thông tin nhóm
 
@@ -13,30 +13,26 @@ Dự án Học máy dự đoán giá bán bất động sản tại Melbourne, �
 
 ## Tổng quan bài toán
 
-- **Loại bài toán:** Học có giám sát - Hồi quy
-- **Biến mục tiêu:** `Price`, đơn vị là AUD
+- **Loại bài toán:** Học có giám sát — Hồi quy
+- **Biến mục tiêu:** `Price` (AUD)
 - **Dữ liệu:** Melbourne Housing Market
-- **Quy mô:** 34.857 dòng và 21 cột
-- **Khoảng thời gian:** 2016-2018
-- **Mục tiêu:** Dự đoán giá nhà từ vị trí, diện tích, số phòng, loại nhà, năm xây dựng và các đặc trưng liên quan
-
-Các câu hỏi nghiên cứu chính:
-
-1. Mô hình nào dự đoán giá nhà chính xác nhất?
-2. Yếu tố nào ảnh hưởng mạnh nhất đến giá nhà?
-3. Biến đổi logarithm có cải thiện hiệu năng của mô hình không?
-4. Mô hình dự đoán sai nhiều nhất ở phân khúc giá nào?
-5. Pipeline tiền xử lý và tinh chỉnh siêu tham số ảnh hưởng thế nào đến khả năng tổng quát hóa?
+- **Quy mô:** 34.857 dòng, 21 cột
+- **Thời gian dữ liệu:** 2016–2018
+- **Mục tiêu:** Dự đoán giá nhà dựa trên vị trí, diện tích, số phòng, loại nhà, năm xây dựng và các đặc trưng liên quan
 
 ## Cấu trúc project
 
 ```text
-New folder/
+Housing_Price_Prediction/
 ├── README.md
 ├── Proposal.docx
 ├── Milestone.ipynb
+├── Milestone.html
 ├── Report.ipynb
+├── Report.html
 ├── Presentation.ipynb
+├── Presentation.html
+├── Presentation.pptx
 ├── model_comparison.csv
 ├── code/
 │   └── HousingPrice_Analysis.ipynb
@@ -57,43 +53,33 @@ New folder/
     └── price_distribution.png
 ```
 
-## Nội dung các notebook
+## Nội dung các tệp
 
 | Tệp | Nội dung |
 |---|---|
-| `code/HousingPrice_Analysis.ipynb` | Notebook phân tích chính: setup, nạp dữ liệu, làm sạch, EDA, Pipeline và baseline |
+| `code/HousingPrice_Analysis.ipynb` | Notebook phân tích chính: nạp dữ liệu, làm sạch, EDA, tiền xử lý và huấn luyện mô hình |
 | `Milestone.ipynb` | Báo cáo tiến độ giai đoạn Milestone |
-| `Report.ipynb` | Báo cáo cuối kỳ, huấn luyện mô hình, tinh chỉnh, diễn giải và phân tích sai số |
-| `Presentation.ipynb` | Nội dung trình bày bài dự án |
+| `Report.ipynb` | Báo cáo cuối kỳ, kết quả mô hình, tinh chỉnh, diễn giải và phân tích sai số |
+| `Presentation.ipynb` | Nội dung trình bày dạng notebook |
+| `Presentation.pptx` | Slide trình bày PowerPoint |
+| `model_comparison.csv` | Bảng so sánh hiệu năng các mô hình |
+| `data/Melbourne_housing.csv` | Tập dữ liệu gốc |
+| `data/README.md` | Mô tả chi tiết các biến dữ liệu |
 
-## Dữ liệu
+## Quy trình phân tích
 
-Tập dữ liệu gốc nằm tại `data/Melbourne_housing.csv`, gồm các nhóm thông tin:
-
-- **Vị trí:** `Suburb`, `Address`, `Distance`, `Postcode`, `CouncilArea`, `Regionname`
-- **Thông tin bất động sản:** `Rooms`, `Bedroom2`, `Bathroom`, `Car`, `Type`
-- **Diện tích và năm xây dựng:** `Landsize`, `BuildingArea`, `YearBuilt`
-- **Giao dịch:** `Method`, `SellerG`, `Date`
-- **Vị trí địa lý:** `Lattitude`, `Longtitude`
-- **Mật độ khu vực:** `Propertycount`
-- **Biến mục tiêu:** `Price`
-
-Mô tả chi tiết từng cột được lưu trong `data/README.md`.
-
-## Quy trình tiền xử lý
-
-1. Kiểm tra kích thước, kiểu dữ liệu, giá trị thiếu và dòng trùng lặp.
-2. Loại bỏ dòng thiếu hoặc không hợp lệ ở biến mục tiêu `Price`.
+1. Kiểm tra kích thước dữ liệu, kiểu dữ liệu, giá trị thiếu và dòng trùng lặp.
+2. Loại bỏ dòng thiếu biến mục tiêu `Price`.
 3. Loại bỏ dòng trùng lặp hoàn toàn.
-4. Chuyển giá trị bất thường của `YearBuilt` và `BuildingArea` thành `NaN`.
+4. Chuẩn hóa các giá trị bất thường của `YearBuilt` và `BuildingArea`.
 5. Loại bỏ cột định danh `Address`.
 6. Trích xuất `SaleYear` và `SaleMonth` từ cột `Date`.
-7. Chia dữ liệu 80% train và 20% test với `random_state=42`.
-8. Xây dựng Pipeline để điền thiếu, mã hóa và chuẩn hóa dữ liệu.
-9. Huấn luyện mô hình trên tập train bằng 5-fold Cross-Validation.
-10. Đánh giá mô hình trên tập test chưa tham gia huấn luyện.
+7. Chia dữ liệu theo tỷ lệ 80% train và 20% test, `random_state=42`.
+8. Xây dựng Pipeline tiền xử lý và huấn luyện mô hình.
+9. Đánh giá mô hình bằng 5-fold Cross-Validation và tập test.
+10. Phân tích permutation importance và sai số dự đoán.
 
-Toàn bộ bước thống kê và điền thiếu được fit sau khi chia train/test để hạn chế rò rỉ dữ liệu.
+Toàn bộ bước thống kê và điền giá trị thiếu được thực hiện sau khi chia dữ liệu để tránh rò rỉ dữ liệu.
 
 ## Pipeline tiền xử lý
 
@@ -111,22 +97,22 @@ Các biến số và phân loại được kết hợp bằng `ColumnTransformer
 
 ## Các mô hình
 
-- Dummy Regressor - mô hình baseline
+- Dummy Regressor
 - Linear Regression
 - Ridge Regression
 - Decision Tree Regressor
 - Random Forest Regressor
 - Gradient Boosting Regressor
 
-Các độ đo sử dụng:
+## Độ đo đánh giá
 
-- **RMSE:** Sai số bình phương trung bình căn
-- **MAE:** Sai số tuyệt đối trung bình
+- **RMSE:** Root Mean Squared Error
+- **MAE:** Mean Absolute Error
 - **R²:** Tỷ lệ phương sai được mô hình giải thích
 
 ## Kết quả thực nghiệm
 
-Kết quả được lưu trong `model_comparison.csv`:
+Các kết quả được lưu trong `model_comparison.csv`.
 
 | Mô hình | Train RMSE | CV RMSE | Test RMSE | Test MAE | Test R² |
 |---|---:|---:|---:|---:|---:|
@@ -137,77 +123,42 @@ Kết quả được lưu trong `model_comparison.csv`:
 | Linear Regression | 371.365 | 398.504 | 402.620 | 245.566 | 0.6370 |
 | Dummy | 642.577 | 642.329 | 668.256 | 461.965 | ≈ 0 |
 
-Theo bảng kết quả hiện có:
+Random Forest có hiệu năng tốt nhất trong các mô hình được so sánh. Gradient Boosting xếp thứ hai.
 
-- Random Forest đạt RMSE, MAE và R² tốt nhất.
-- Gradient Boosting xếp thứ hai.
-- Ridge cải thiện đáng kể so với Linear Regression nhờ regularization L2.
-- Dummy Regressor làm mốc tham chiếu tối thiểu.
+## Phân tích và diễn giải
 
-Các số liệu trên phản ánh kết quả hiện được ghi trong `model_comparison.csv`. Nếu notebook được chạy lại trong môi trường khác, kết quả có thể thay đổi tùy phiên bản thư viện và cấu hình phần cứng.
+Project sử dụng Permutation Importance để đánh giá mức độ ảnh hưởng của từng đặc trưng. Các yếu tố quan trọng có thể gồm:
 
-## Phân tích chính
-
-### Phân phối dữ liệu
-
-Biến `Price` có phân phối lệch phải mạnh do ảnh hưởng của các căn nhà có giá cao. Biến đổi `log1p(Price)` làm phân phối cân bằng hơn và phù hợp để thử nghiệm mô hình trên thang logarithm.
-
-### EDA
-
-Các biểu đồ nằm trong thư mục `image` phân tích:
-
-- Tỷ lệ dữ liệu thiếu
-- Phân phối `Price` trước và sau biến đổi logarithm
-- Phân phối biến số
-- Ma trận tương quan
-- Quan hệ giữa vị trí, loại nhà, số phòng và giá bán
-- Giá theo vùng địa lý
-
-### Diễn giải mô hình
-
-Project sử dụng `Permutation Importance` trên tập test để đánh giá mức độ đóng góp của từng đặc trưng. Các yếu tố có khả năng ảnh hưởng mạnh gồm:
-
-- Khoảng cách tới trung tâm Melbourne
+- Khoảng cách đến trung tâm Melbourne
 - Diện tích xây dựng và diện tích đất
 - Số phòng và số phòng ngủ
 - Loại bất động sản
 - Vùng địa lý
 
-### Phân tích sai số
-
-Các sai số được phân tích bằng:
-
-- Biểu đồ giá thực tế so với giá dự đoán
-- Residual plot
-- Top 10 mẫu có sai số tuyệt đối lớn nhất
-- Sai số theo phân khúc giá thấp, trung cấp và cao cấp
-
-Phân khúc nhà giá cao thường khó dự đoán hơn do ít mẫu và xuất hiện nhiều biến ngoại lai.
+Các hình phân tích nằm trong thư mục `image`, bao gồm phân phối dữ liệu, ma trận tương quan, quan hệ giữa vị trí và giá, permutation importance và phân tích giá thực tế so với giá dự đoán.
 
 ## Cài đặt môi trường
 
-Khuyến nghị Python 3.10 trở lên.
+Khuyến nghị sử dụng Python 3.10 trở lên.
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\Activate.ps1
+.\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install jupyter notebook pandas numpy matplotlib seaborn scikit-learn
 ```
 
-Nếu `python` không hoạt động trong PowerShell, chọn Python interpreter có sẵn trong VS Code trước khi chạy notebook.
-
 ## Chạy project
 
-### Chạy trong VS Code
+### Trong VS Code
 
 1. Mở thư mục project trong VS Code.
-2. Cài extension Python và Jupyter.
-3. Chọn Python interpreter.
+2. Cài Python và Jupyter extension.
+3. Chọn môi trường Python tương ứng.
 4. Mở `code/HousingPrice_Analysis.ipynb`.
-5. Chọn `Run All`.
+5. Chọn **Run All**.
 
-### Chạy bằng Jupyter Notebook
+### Bằng Jupyter Notebook
 
 ```powershell
 jupyter notebook
@@ -215,34 +166,17 @@ jupyter notebook
 
 Sau đó mở notebook trong thư mục `code`.
 
-### Chạy bằng dòng lệnh
+### Chạy notebook bằng dòng lệnh
 
 ```powershell
 jupyter nbconvert --to notebook --execute code/HousingPrice_Analysis.ipynb --ExecutePreprocessor.timeout=600
 ```
 
-## Các thư viện chính
-
-- Python
-- Jupyter Notebook
-- pandas
-- NumPy
-- Matplotlib
-- seaborn
-- scikit-learn
-
-## Trạng thái tài liệu
-
-- `Milestone.ipynb`: đã có phần báo cáo tiến độ và kết quả thực hiện tại milestone
-- `Report.ipynb`: là báo cáo cuối kỳ; các phần hoàn thiện cần được chạy lại để cập nhật kết quả mới nhất
-- `Presentation.ipynb`: là slide trình bày ngắn của project
-- `model_comparison.csv`: là nguồn số liệu mô hình hiện được lưu trong project
-
 ## Hướng phát triển
 
-- Thử nghiệm biến đổi logarithm cho biến mục tiêu
-- Thực hiện GridSearch hoặc RandomizedSearch cho Random Forest và Gradient Boosting
-- Thêm feature engineering cho tuổi nhà, tỷ lệ diện tích xây dựng/đất và khoảng cách địa lý
-- Thử các mô hình XGBoost hoặc LightGBM
-- Sử dụng SHAP để diễn giải mô hình chi tiết hơn
-- Xây dựng ứng dụng demo dự đoán bằng Streamlit
+- Kiểm thử biến đổi logarithm cho biến mục tiêu
+- Tinh chỉnh Random Forest và Gradient Boosting bằng GridSearch hoặc RandomizedSearch
+- Tạo thêm đặc trưng về tuổi nhà và tỷ lệ diện tích xây dựng trên diện tích đất
+- Thử XGBoost hoặc LightGBM
+- Sử dụng SHAP để diễn giải mô hình
+- Xây dựng ứng dụng dự đoán bằng Streamlit
